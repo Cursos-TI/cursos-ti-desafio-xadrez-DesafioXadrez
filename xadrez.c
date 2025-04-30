@@ -1,32 +1,77 @@
-#include <stdio.h>
-
-// Desafio de Xadrez - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de movimentação das peças de xadrez.
-// O objetivo é utilizar estruturas de repetição e funções para determinar os limites de movimentação dentro do jogo.
+#include <stdio.h> // Biblioteca padrão para entrada e saída de dados
 
 int main() {
-    // Nível Novato - Movimentação das Peças
-    // Sugestão: Declare variáveis constantes para representar o número de casas que cada peça pode se mover.
+    // MOVIMENTO DO BISPO
+    // Constante que define quantas vezes o bispo irá se mover na diagonal
+    const int passos = 5;
 
-    // Implementação de Movimentação do Bispo
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação do Bispo em diagonal.
+    // Mensagem inicial para organizar a saída
+    printf("Movimentação do Bispo (diagonal superior direita):\n");
 
-    // Implementação de Movimentação da Torre
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Torre para a direita.
+    // Loop que representa os passos do bispo
+    for(int i = 1; i <= passos; i++) {
+        // Mostra que o bispo está indo para cima
+        printf("Passo %d: Cima\n", i);
+        
+        // Mostra que o bispo está indo para a direita
+        printf("Passo %d: Direita\n", i);
+    }
 
-    // Implementação de Movimentação da Rainha
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Rainha para a esquerda.
+    printf("\n"); // Linha em branco para separar os movimentos
 
-    // Nível Aventureiro - Movimentação do Cavalo
-    // Sugestão: Utilize loops aninhados para simular a movimentação do Cavalo em L.
-    // Um loop pode representar a movimentação horizontal e outro vertical.
+    // MOVIMENTO DA TORRE
+    // Constante que define os passos da torre
+    const int passos_torre = 5;
 
-    // Nível Mestre - Funções Recursivas e Loops Aninhados
-    // Sugestão: Substitua as movimentações das peças por funções recursivas.
-    // Exemplo: Crie uma função recursiva para o movimento do Bispo.
+    // Título da seção de movimento da torre
+    printf("Movimentação da Torre (para a direita):\n");
 
-    // Sugestão: Implemente a movimentação do Cavalo utilizando loops com variáveis múltiplas e condições avançadas.
-    // Inclua o uso de continue e break dentro dos loops.
+    // Laço de repetição para movimentar a torre
+    for (int i = 1; i <= passos_torre; i++) {
+        // Movimento em linha reta para a direita
+        printf("Passo %d: Direita\n", i);
+    }
 
-    return 0;
+    printf("\n"); // Linha em branco para separar os movimentos
+
+    // MOVIMENTO DA RAINHA
+    // Constante que define os passos da rainha
+    const int passos_rainha = 8;
+
+    // Título da seção de movimento da rainha
+    printf("Movimentação da Rainha (para a esquerda):\n");
+
+    // Laço de repetição para movimentar a rainha
+    for (int i = 1; i <= passos_rainha; i++) {
+        // Movimento em linha reta para a esquerda
+        printf("Passo %d: Esquerda\n", i);
+    }
+
+    // ----------------------------------
+    // MOVIMENTO DO CAVALO (NÍVEL AVENTUREIRO)
+    // ----------------------------------
+    // Quantas vezes o cavalo fará o movimento completo em L
+    const int movimentos = 3;
+
+    // Exibe o tipo de movimentação
+    printf("Movimentação do Cavalo (forma de L: 2 para baixo e 1 para esquerda):\n");
+
+    // Loop externo define quantas vezes o movimento em L será feito
+    for (int i = 1; i <= movimentos; i++) {
+        printf("Movimento %d:\n", i);
+
+        // Loop interno 1: andar 2 vezes para baixo (usando while)
+        int j = 1;
+        while (j <= 2) {
+            printf("  Passo %d: Baixo\n", j);
+            j++;
+        }
+
+        // Movimento final do L: 1 vez para esquerda
+        printf("  Passo 3: Esquerda\n");
+
+        printf("\n"); // Espaço entre os movimentos
+    }
+
+    return 0; // Indica que o programa terminou com sucesso
 }
