@@ -1,32 +1,64 @@
 #include <stdio.h>
 
-// Desafio de Xadrez - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de movimentação das peças de xadrez.
-// O objetivo é utilizar estruturas de repetição e funções para determinar os limites de movimentação dentro do jogo.
+void moverBispo(int passo, int max) {
+    if (passo > max) return;
+    char coluna = 'B' + (passo - 1);
+    printf("Bispo se movimentando para casa %c%d (Diagonal Superior Direita)\n", coluna, passo);
+    moverBispo(passo + 1, max);
+}
+
+
+void moverTorre(int passo, int max) {
+    if (passo > max) return;
+    printf("Torre se movimentando para a Direita - Casa B%d\n", passo);
+    moverTorre(passo + 1, max);
+}
+
+
+void moverRainha(int passo, int max) {
+    if (passo > max) return;
+    char coluna = 'H' - (passo - 1); // Colunas da direita para a esquerda
+    printf("Rainha se movimentando para casa %c1 (Esquerda)\n", coluna);
+    moverRainha(passo + 1, max);
+}
 
 int main() {
-    // Nível Novato - Movimentação das Peças
-    // Sugestão: Declare variáveis constantes para representar o número de casas que cada peça pode se mover.
+    const int movimentoBispo = 5;
+    const int movimentoTorre = 5;
+    const int movimentoRainha = 8;
+    char peca;
 
-    // Implementação de Movimentação do Bispo
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação do Bispo em diagonal.
+    printf("Qual peça você quer movimentar? (B para Bispo, T para Torre, R para Rainha, C para Cavalo)\n");
+    scanf(" %c", &peca);
 
-    // Implementação de Movimentação da Torre
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Torre para a direita.
 
-    // Implementação de Movimentação da Rainha
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Rainha para a esquerda.
+    if (peca == 'T' || peca == 't') {
+        moverTorre(1, movimentoTorre);
+    }
+    else if (peca == 'B' || peca == 'b') {
+        moverBispo(1, movimentoBispo);
+    }
+    else if (peca == 'R' || peca == 'r') {
+        moverRainha(1, movimentoRainha);
+    }
 
-    // Nível Aventureiro - Movimentação do Cavalo
-    // Sugestão: Utilize loops aninhados para simular a movimentação do Cavalo em L.
-    // Um loop pode representar a movimentação horizontal e outro vertical.
+    else if (peca == 'C' || peca == 'c') {
+        printf("Movimentação do Cavalo (em L para cima e direita):\n");
 
-    // Nível Mestre - Funções Recursivas e Loops Aninhados
-    // Sugestão: Substitua as movimentações das peças por funções recursivas.
-    // Exemplo: Crie uma função recursiva para o movimento do Bispo.
 
-    // Sugestão: Implemente a movimentação do Cavalo utilizando loops com variáveis múltiplas e condições avançadas.
-    // Inclua o uso de continue e break dentro dos loops.
+        for (int linha = 4; linha >= 1; linha--) { 
+            for (int coluna = 4; coluna <= 8; coluna++) { 
+                if (linha == 4 && coluna == 4) continue; 
+                if ((linha == 2 && coluna == 5) || (linha == 3 && coluna == 6)) {
+                    printf("Cavalo se movimentando para casa %c%d (L para Cima e Direita)\n", 'A' + coluna - 1, linha);
+                    break; 
+                }
+            }
+        }
+    }
+    else {
+        printf("Peça inválida! Escolha B, T, R ou C.\n");
+    }
 
     return 0;
 }
