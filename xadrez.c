@@ -3,7 +3,6 @@
 #include <locale.h>
 #include <string.h>
 #include <math.h>
-//Kelly Ohana, Luiz Eduardo dos Santos Cunha, Yunguer Dvorak Mendes
 typedef struct jogada
 {
   int linhaDe, colunaDe, linhaPara, colunaPara;
