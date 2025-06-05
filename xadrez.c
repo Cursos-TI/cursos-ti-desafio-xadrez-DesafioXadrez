@@ -13,6 +13,8 @@ int main() {
         {
             printf("%d. Direita\n", torre + 1);
         }
+
+    //
     
     return 0;
 }
@@ -20,3 +22,7 @@ int main() {
     //torre horizontal direita 5x
     //bispo diagonal direita cima 5x
     //rainha esquerda 8x
+    
+    //menu de escolha qual mover
+    //switch 1 torre, 2 bispo, 3 rainha
+    
