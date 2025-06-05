@@ -2,19 +2,39 @@
 
 int main() {
     
-    //movimentacao da torre
-        int movimentoTorre;
+    int menuMovimento;
+    int movimentoTorre, movimentoBispo, movimentoRainha;
 
-        printf("\n"); //quebra de linha
-        printf("Digite quantas casas a torre vai se mover à direita: ");
-        scanf("%d", &movimentoTorre);
-        printf("\n"); //quebra de linha
-        for(int torre = 0; torre < movimentoTorre; torre++)
+    //menu de movimentacao
+        printf("Escolha qual peça mover:\n");
+        printf("1. Torre.\n");
+        printf("2. Bispo.\n");
+        printf("3. Rainha.\n");
+        printf("Digite o número da peça que deseja mover: ");
+        scanf("%d", menuMovimento);
+        
+        switch (menuMovimento)
         {
-            printf("%d. Direita\n", torre + 1);
-        }
+            case 1:
+                printf("Digite quantas casas a torre vai se mover à direita: ");
+                scanf("%d", &movimentoTorre);
+                for(int i = 0; i < movimentoTorre; i++)
+                {
+                    printf("%d. Direita\n", i + 1);
+                }
+                break;
 
-    //
+            case 2:
+                /* code */
+                break;
+
+            case 3:
+                /* code */
+                break;
+            
+            default:
+                break;
+        }
     
     return 0;
 }
@@ -22,7 +42,7 @@ int main() {
     //torre horizontal direita 5x
     //bispo diagonal direita cima 5x
     //rainha esquerda 8x
-    
+
     //menu de escolha qual mover
     //switch 1 torre, 2 bispo, 3 rainha
     
