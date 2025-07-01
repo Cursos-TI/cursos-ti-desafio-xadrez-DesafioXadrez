@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+
 int main() {
     // Definindo o número de casas a serem movidas
     const int quantidadecasasTorre = 5;
