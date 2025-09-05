@@ -1,25 +1,3 @@
-#include <stdio.h>
-
-// Desafio de Xadrez - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de movimentação das peças de xadrez.
-// O objetivo é utilizar estruturas de repetição e funções para determinar os limites de movimentação dentro do jogo.
-
-int main() {
-    // Nível Novato - Movimentação das Peças
-    // Sugestão: Declare variáveis constantes para representar o número de casas que cada peça pode se mover.
-
-    // Implementação de Movimentação do Bispo
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação do Bispo em diagonal.
-
-    // Implementação de Movimentação da Torre
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Torre para a direita.
-
-    // Implementação de Movimentação da Rainha
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Rainha para a esquerda.
-
-    // Nível Aventureiro - Movimentação do Cavalo
-    // Sugestão: Utilize loops aninhados para simular a movimentação do Cavalo em L.
-    // Um loop pode representar a movimentação horizontal e outro vertical.
 
     // Nível Mestre - Funções Recursivas e Loops Aninhados
     // Sugestão: Substitua as movimentações das peças por funções recursivas.
@@ -27,6 +5,94 @@ int main() {
 
     // Sugestão: Implemente a movimentação do Cavalo utilizando loops com variáveis múltiplas e condições avançadas.
     // Inclua o uso de continue e break dentro dos loops.
+
+#include <stdio.h>
+
+// Movimento da Torre (para a direita) - Recursividade
+void moverTorre(int casas) {
+    if (casas > 0) {
+        printf("Direita\n");
+        moverTorre(casas - 1);
+    }
+}
+
+// Movimento da Rainha (para a esquerda) - Recursividade 
+void moverRainha(int casas) {
+    if (casas > 0) {
+        printf("Esquerda\n");
+        moverRainha(casas - 1);
+    }
+}
+
+// Movimento do Bispo (recursividade + loops) 
+void moverBispo(int movimentosRestantes, int i) {
+    if (movimentosRestantes > 0) {
+
+        // Loop aninhado simples
+        for (int j = 0; j <= i; j++) {
+            if (i == j) {
+                printf("Cima Direita\n");
+                movimentosRestantes--; // decrementa dentro da lógica
+                break; // ainda usa break para controle do loop
+            }
+        }
+
+        moverBispo(movimentosRestantes, i + 1);
+    }
+}
+
+// Movimento do Cavalo em "L" (2 cima, 1 direita) usando loops com continue/break
+void moverCavalo() {
+    int movimentosRealizados = 0;
+
+    for (int cima = 0; cima <= 2; cima++) {
+        for (int direita = 0; direita <= 1; direita++) {
+
+            // Verifica a condição exata do movimento em "L"
+            if (cima == 2 && direita == 1) {
+                printf("Cima\n");
+                printf("Cima\n");
+                printf("Direita\n");
+                movimentosRealizados = 1;
+                break; // sai do loop interno
+            }
+
+            if (cima + direita < 3) {
+                continue;
+            }
+        }
+
+        if (movimentosRealizados) {
+            break; // sai do loop externo
+        }
+    }
+}
+
+int main() {
+    // Número total de movimentos desejados
+    int movBispo = 5;     
+    int movTorre = 5;
+    int movRainha = 8;
+
+    // Movimento do Bispo
+    printf("Movimento do Bispo\n");
+    moverBispo(movBispo, 0);
+    printf("\n");
+
+    // Movimento da Torre
+    printf("Movimento da Torre\n");
+    moverTorre(movTorre);
+    printf("\n");
+
+    // Movimento da Rainha
+    printf("Movimento da Rainha\n");
+    moverRainha(movRainha);
+    printf("\n");
+
+    // Movimento do Cavalo
+    printf("Movimento do Cavalo (Movimento em L)\n");
+    moverCavalo();
+    printf("\n");
 
     return 0;
 }
