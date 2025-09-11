@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+// Constantes de movimentos
+const int MOV_BISPO = 5;
+const int MOV_TORRE = 5;
+const int MOV_RAINHA = 8;
+
+int main() {
+    // 🟣 Movimento do Bispo (Diagonal Superior Direita)
+    printf("Movimento do Bispo:\n");
+    for (int i = 1; i <= MOV_BISPO; i++) {
+        printf("Movimento %d: Cima\n", i);
+        printf("Movimento %d: Direita\n", i);
+    }
+    printf("\n");
+
+    // 🔵 Movimento da Torre (Somente para Direita)
+    printf("Movimento da Torre:\n");
+    int j = 1;
+    while (j <= MOV_TORRE) {
+        printf("Movimento %d: Direita\n", j);
+        j++;
+    }
+    printf("\n");
+
+    // 🔴 Movimento da Rainha (Somente para Esquerda)
+    printf("Movimento da Rainha:\n");
+    int k = 1;
+    do {
+        printf("Movimento %d: Esquerda\n", k);
+        k++;
+    } while (k <= MOV_RAINHA);
+
+    return 0;
+}
