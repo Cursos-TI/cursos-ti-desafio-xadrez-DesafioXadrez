@@ -1,0 +1,59 @@
+Códigos utilizados no programa
+Biblioteca:
+#include <stdio.h>
+Funções:
+main()
+printf()
+scanf()
+
+Tipos de dados:
+char
+int
+unsigned long int
+float
+
+Variáveis da Carta 1:
+estado1
+codigo1
+nomeCidade1
+populacao1
+area1
+pib1
+pontosTuristicos1
+densidade1
+pibPerCapita1
+superPoder1
+
+Variáveis da Carta 2:
+estado2
+codigo2
+nomeCidade2
+populacao2
+area2
+pib2
+pontosTuristicos2
+densidade2
+pibPerCapita2
+superPoder2
+
+Operadores:
+= (atribuição)
++ (adição)
+/ (divisão)
+> (maior que)
+< (menor que)
+? : (operador ternário)
+& (endereço, usado no scanf)
+
+Especiais / literais:
+%c (placeholder para char)
+%3s (placeholder para string de até 3 caracteres)
+%99[^\n] (placeholder para string com espaços, até 99 caracteres)
+%lu (placeholder para unsigned long int)
+%d (placeholder para int)
+%f (placeholder para float)
+\n (nova linha)
+" " (espaço usado no scanf para ignorar caracteres extras)
+
+Comentários:
+// (comentário de linha)
