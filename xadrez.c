@@ -1,43 +1,71 @@
 #include <stdio.h>
 
 int main() {
-    // Definição das constantes de movimento (Requisito: valores definidos no código)
+    // --- Definição das constantes de movimento ---
     int movimentosTorre = 5;
     int movimentosBispo = 5;
     int movimentosRainha = 8;
+    int movimentosCavaloVertical = 2;   // Quantidade de casas para baixo
+    int movimentosCavaloHorizontal = 1; // Quantidade de casas para esquerda
 
-    // --- 1. Simulação da Torre (Utilizando FOR) ---
-    // A Torre se move 5 casas para a direita.
-    // O 'for' é ideal quando sabemos exatamente quantas vezes queremos repetir algo.
+    // ============================================================
+    // NÍVEL BÁSICO: Torre, Bispo e Rainha
+    // ============================================================
+
+    // 1. Torre (FOR) - Movimento Linear
     printf("--- Movimento da Torre ---\n");
     for (int i = 0; i < movimentosTorre; i++) {
         printf("Direita\n");
     }
-    
-    printf("\n"); // Pula uma linha para organização visual
+    printf("\n");
 
-    // --- 2. Simulação do Bispo (Utilizando WHILE) ---
-    // O Bispo se move 5 casas na diagonal (Cima + Direita).
-    // O 'while' verifica a condição antes de executar o bloco.
+    // 2. Bispo (WHILE) - Movimento Diagonal
     printf("--- Movimento do Bispo ---\n");
     int contadorBispo = 0;
     while (contadorBispo < movimentosBispo) {
-        // Simula o movimento diagonal imprimindo as duas direções na mesma etapa
-        printf("Cima, Direita\n"); 
+        printf("Cima, Direita\n");
         contadorBispo++;
     }
-    
-    printf("\n"); // Pula uma linha para organização visual
+    printf("\n");
 
-    // --- 3. Simulação da Rainha (Utilizando DO-WHILE) ---
-    // A Rainha se move 8 casas para a esquerda.
-    // O 'do-while' garante que o bloco seja executado pelo menos uma vez antes da verificação.
+    // 3. Rainha (DO-WHILE) - Movimento Linear
     printf("--- Movimento da Rainha ---\n");
     int contadorRainha = 0;
     do {
         printf("Esquerda\n");
         contadorRainha++;
     } while (contadorRainha < movimentosRainha);
+    
+    printf("\n");
+
+    // ============================================================
+    // NÍVEL INTERMEDIÁRIO: Cavalo
+    // ============================================================
+
+    // 4. Cavalo (Loops Aninhados / Lógica Complexa)
+    // O Cavalo faz um "L": 2 casas para baixo, depois 1 para a esquerda.
+    
+    printf("--- Movimento do Cavalo ---\n");
+
+    // Loop Externo (FOR): Responsável pela movimentação vertical (Baixo)
+    for (int i = 0; i < movimentosCavaloVertical; i++) {
+        
+        printf("Baixo\n"); // Imprime o movimento vertical a cada iteração
+
+        // Verificação para o Loop Interno:
+        // O Cavalo só vira à esquerda DEPOIS de completar o movimento vertical.
+        // Portanto, verificamos se estamos na última iteração do loop externo (i == 1).
+        if (i == movimentosCavaloVertical - 1) {
+            
+            int j = 0;
+            // Loop Interno (WHILE): Responsável pela movimentação horizontal (Esquerda)
+            // Este loop está aninhado dentro do FOR.
+            while (j < movimentosCavaloHorizontal) {
+                printf("Esquerda\n");
+                j++;
+            }
+        }
+    }
 
     return 0;
 }
