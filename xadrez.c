@@ -1,32 +1,57 @@
 #include <stdio.h>
 
-// Desafio de Xadrez - MateCheck
-// Este código inicial serve como base para o desenvolvimento do sistema de movimentação das peças de xadrez.
-// O objetivo é utilizar estruturas de repetição e funções para determinar os limites de movimentação dentro do jogo.
+void recursivoMovimentoDaTorre(int posicaoDaTorre, int numeroDeCasas) {
+  if (posicaoDaTorre <= numeroDeCasas) {
+    printf("Cima, Direita\n");
+    recursivoMovimentoDaTorre(posicaoDaTorre + 1, numeroDeCasas);
+  }
+}
 
-int main() {
-    // Nível Novato - Movimentação das Peças
-    // Sugestão: Declare variáveis constantes para representar o número de casas que cada peça pode se mover.
+void recursivoMovimentoDoBispo(int posicaoDoBispo, int numeroDeCasas) {
+  if (posicaoDoBispo <= numeroDeCasas) {
+    printf("Cima, Direita\n");
+    recursivoMovimentoDoBispo(posicaoDoBispo + 1, numeroDeCasas);
+  }
+}
 
-    // Implementação de Movimentação do Bispo
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação do Bispo em diagonal.
+void recursivoMovimentoDaRainha(int posicaoDaRainha, int numeroDeCasas) {
+  if (posicaoDaRainha <= numeroDeCasas) {
+    printf("Esquerda\n");
+    recursivoMovimentoDaRainha(posicaoDaRainha + 1, numeroDeCasas);
+  }
+}
 
-    // Implementação de Movimentação da Torre
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Torre para a direita.
+int main()
+{
+  // printf("*** Movimentando o cavalo ***\n");
 
-    // Implementação de Movimentação da Rainha
-    // Sugestão: Utilize uma estrutura de repetição para simular a movimentação da Rainha para a esquerda.
+  // for (posicaoHorizontalDoCavalo; posicaoHorizontalDoCavalo <= numeroDeCasasParaEsquerdaDoCavalo; posicaoHorizontalDoCavalo++) {
+  //   while (posicaoVerticalDoCavalo <= numeroDeCasasParaBaixoDoCavalo) {
+  //     printf("Baixo\n");
 
-    // Nível Aventureiro - Movimentação do Cavalo
-    // Sugestão: Utilize loops aninhados para simular a movimentação do Cavalo em L.
-    // Um loop pode representar a movimentação horizontal e outro vertical.
+  //     posicaoVerticalDoCavalo++;
+  //   }
 
-    // Nível Mestre - Funções Recursivas e Loops Aninhados
-    // Sugestão: Substitua as movimentações das peças por funções recursivas.
-    // Exemplo: Crie uma função recursiva para o movimento do Bispo.
+  //   printf("Esquerda\n");
+  // }
 
-    // Sugestão: Implemente a movimentação do Cavalo utilizando loops com variáveis múltiplas e condições avançadas.
-    // Inclua o uso de continue e break dentro dos loops.
+  int posicaoTorre = 1;
+  int numeroDeCasasTorre = 5;
 
-    return 0;
+  printf("*** Movimento da Torre ***\n");
+  recursivoMovimentoDaTorre(posicaoTorre, numeroDeCasasTorre);
+
+  int posicaoBispo = 1;
+  int numeroDeCasasBispo = 5;
+
+  printf("*** Movimento do Bispo ***\n");
+  recursivoMovimentoDoBispo(posicaoBispo, numeroDeCasasBispo);
+
+  int posicaoRainha = 1;
+  int numeroDeCasasRainha = 8;
+
+  printf("*** Movimento da Rainha ***\n");
+  recursivoMovimentoDaRainha(posicaoRainha, numeroDeCasasRainha);
+
+  return 0;
 }
