@@ -4,6 +4,73 @@
 // Este código inicial serve como base para o desenvolvimento do sistema de movimentação das peças de xadrez.
 // O objetivo é utilizar estruturas de repetição e funções para determinar os limites de movimentação dentro do jogo.
 
+/*
+ * TORRE
+ * Movimento recursivo:
+ * 5 casas para a direita
+ */
+void moverTorre(int casas)
+{
+
+    if (casas <= 0)
+    {
+        return;
+    }
+
+    printf("Direita\n");
+
+    moverTorre(casas - 1);
+}
+
+/*
+ * RAINHA
+ * Movimento recursivo:
+ * 8 casas para a esquerda
+ */
+void moverRainha(int casas)
+{
+
+    if (casas <= 0)
+    {
+        return;
+    }
+
+    printf("Esquerda\n");
+
+    moverRainha(casas - 1);
+}
+
+/*
+ * BISPO
+ * Movimento recursivo:
+ * 5 casas na diagonal superior direita
+ *
+ * Obrigatório:
+ * - recursão
+ * - loops aninhados
+ */
+void moverBispo(int casas)
+{
+
+    if (casas <= 0)
+    {
+        return;
+    }
+
+    int vertical;
+    int horizontal;
+
+    for (vertical = 0; vertical < 1; vertical++)
+    {
+        for (horizontal = 0; horizontal < 1; horizontal++)
+        {
+            printf("Cima Direita\n");
+        }
+    }
+
+    moverBispo(casas - 1);
+}
+
 int main()
 {
     // Nível Novato - Movimentação das Peças
@@ -27,89 +94,57 @@ int main()
     // Exemplo: Crie uma função recursiva para o movimento do Bispo.
 
     // Sugestão: Implemente a movimentação do Cavalo utilizando loops com variáveis múltiplas e condições avançadas.
-    // Inclua o uso de continue e break dentro dos loops.
+    // Inclua o uso de continue e break dentro dos loops
 
-    // Quantidade de movimentos de cada peça
-    const int MOVIMENTOS_BISPO = 5;
     const int MOVIMENTOS_TORRE = 5;
+    const int MOVIMENTOS_BISPO = 5;
     const int MOVIMENTOS_RAINHA = 8;
-    const int MOVIMENTOS_BAIXO = 2;
-    const int MOVIMENTOS_ESQUERDA = 1;
 
-    int contador;
+    printf("=== MOVIMENTO DA TORRE ===\n");
+    moverTorre(MOVIMENTOS_TORRE);
 
-    /*
-     * BISPO
-     * 5 casas na diagonal superior direita.
-     * Utilizando FOR.
-     */
-    printf("=== MOVIMENTO DO BISPO ===\n");
+    printf("\n=== MOVIMENTO DO BISPO ===\n");
+    moverBispo(MOVIMENTOS_BISPO);
 
-    for (contador = 1; contador <= MOVIMENTOS_BISPO; contador++)
-    {
-        printf("Cima Direita\n");
-    }
-
-    /*
-     * TORRE
-     * 5 casas para a direita.
-     * Utilizando WHILE.
-     */
-    printf("\n=== MOVIMENTO DA TORRE ===\n");
-
-    contador = 1;
-
-    while (contador <= MOVIMENTOS_TORRE)
-    {
-        printf("Direita\n");
-        contador++;
-    }
-
-    /*
-     * RAINHA
-     * 8 casas para a esquerda.
-     * Utilizando DO-WHILE.
-     */
     printf("\n=== MOVIMENTO DA RAINHA ===\n");
-
-    contador = 1;
-
-    do
-    {
-        printf("Esquerda\n");
-        contador++;
-    } while (contador <= MOVIMENTOS_RAINHA);
+    moverRainha(MOVIMENTOS_RAINHA);
 
     /*
      * CAVALO
      * Movimento em L:
-     * 2 casas para baixo
-     * 1 casa para a esquerda
+     * 2 casas para cima
+     * 1 casa para a direita
      *
-     * Obrigatório:
-     * - loops aninhados
-     * - um FOR
-     * - um WHILE
+     * Requisitos:
+     * - loops
+     * - múltiplas variáveis/condições
+     * - continue
+     * - break
      */
+
     printf("\n=== MOVIMENTO DO CAVALO ===\n");
 
-    int linha;
-    int coluna;
+    int cima;
+    int direita = 0;
 
-    for (linha = 1; linha <= MOVIMENTOS_BAIXO; linha++)
+    for (cima = 1; cima <= 2 || direita < 1; cima++)
     {
 
-        printf("Baixo\n");
+        if (cima <= 2)
+        {
+            printf("Cima\n");
+            continue;
+        }
 
-        if (linha == MOVIMENTOS_BAIXO)
+        while (direita < 1)
         {
 
-            coluna = 1;
+            printf("Direita\n");
+            direita++;
 
-            while (coluna <= MOVIMENTOS_ESQUERDA)
+            if (direita == 1)
             {
-                printf("Esquerda\n");
-                coluna++;
+                break;
             }
         }
     }
