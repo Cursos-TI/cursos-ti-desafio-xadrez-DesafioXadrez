@@ -8,9 +8,12 @@ int main() {
     /* DECLARACAO DE VARIAVEIS COM QUANTITATIVO DE MOVIMENTACAO
   O NOME DA VARIAVEL REPRESENTA A PEÇA E O NUMERO ARMAZENADO REPRESENTA A QUANTIDADE DE CASAS A SEREM PERCORRIDAS */
   const int torre = 5 ,bispo = 5, rainha = 8;
+  int cavalo = 1;
 
   // VARIAVEIS DE CONTROLE PARA MOVIMENTACAO DAS PECAS
-  int contadorTorre = 1, contadorBispo = 1, contadorRainha = 1;
+  int contadorTorre = 1, contadorBispo = 1, 
+    contadorRainha = 1, contadorCavalo = 2
+  ;
 
   // ESTRUTURA DE MOVIMENTO DA TORRE COM 5 CASAS PARA A DIREITA
   printf(".:: Movimentacao da torre ::.\n");
@@ -41,6 +44,15 @@ int main() {
   // Nível Aventureiro - Movimentação do Cavalo
   // Sugestão: Utilize loops aninhados para simular a movimentação do Cavalo em L.
   // Um loop pode representar a movimentação horizontal e outro vertical.
+
+  // ESTRUTURA DE MOVIMENTO DO CAVALO COM 2 CASAS PARA BAIXO E UMA ESQUERDA
+  printf(".:: Movimentacao do cavalo ::.\n");
+  while (cavalo--) {
+    for (int i = 0; i < contadorCavalo; i++) {
+      printf("Baixo\n");
+    }
+    printf("Esquerda\n");
+  }
 
   // Nível Mestre - Funções Recursivas e Loops Aninhados
   // Sugestão: Substitua as movimentações das peças por funções recursivas.
